@@ -161,12 +161,50 @@ std::vector<double> Profiler::range(const OpponentModel& model, const Line& line
     return out;
 }
 
-std::vector<double> Profiler::play(const OpponentModel& model, int node) const {
-    std::vector<double> mean(model.hands().size() * model.solver().nodes()[node].actions.size(), 0);
-    for (int c = 0; c < Grid::CELLS; c++) {
-        if (belief_[c] < 1e-9) continue;
-        auto p = model.play(node, Grid::cell(c));
-        for (size_t i = 0; i < p.size(); i++) mean[i] += belief_[c] * p[i];
+// Someone who has already bet is more likely to be a player who bets a lot. So the guess at each node
+// weighs the beliefs by how well they explain the actions that lead there.
+Strategy Profiler::strategy(const OpponentModel& model) const {
+    const auto& nodes = model.solver().nodes();
+    size_t size = model.hands().size();
+    auto chance = [&](const Line& line) {
+        std::vector<double> sum(size, 0);
+        const auto& p = model.line_chance(line);
+        for (int c = 0; c < Grid::CELLS; c++)
+            for (size_t h = 0; h < size; h++) sum[h] += belief_[c] * p[c * size + h];
+        return sum;
+    };
+    Strategy all;
+    std::vector<std::pair<int, Line>> todo{{0, {}}};
+    while (!todo.empty()) {
+        auto [id, line] = todo.back();
+        todo.pop_back();
+        const Node& node = nodes[id];
+        if (node.kind != Node::DECISION) continue;
+        auto before = node.player == model.seat() ? chance(line) : std::vector<double>();
+        for (size_t a = 0; a < node.actions.size(); a++) {
+            Line next = line;
+            if (node.player == model.seat()) {
+                next.push_back({id, int(a)});
+                auto after = chance(next);
+                for (size_t h = 0; h < size; h++) all[id].push_back(after[h] / before[h]);
+            }
+            todo.push_back({node.next[a], next});
+        }
     }
-    return mean;
+    return all;
+}
+
+double Profiler::spread() const {
+    Dials mean = average();
+    double sum = 0;
+    for (int c = 0; c < Grid::CELLS; c++) {
+        Dials d = Grid::cell(c);
+        sum += belief_[c] * ((d.fold - mean.fold) * (d.fold - mean.fold) + (d.bluff - mean.bluff) * (d.bluff - mean.bluff));
+    }
+    return std::sqrt(sum);
+}
+
+double Profiler::trust() const {
+    static const double start = Profiler().spread();
+    return std::max(0.0, 1 - spread() / start);
 }

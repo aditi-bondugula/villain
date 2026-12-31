@@ -49,6 +49,12 @@ public:
     // Each hand's chance of winning at showdown against the hands the opponent gets to this node with.
     std::vector<double> equity(int node) const;
 
+    // Building blocks for playing other strategies on the same tree (see exploit.cpp).
+    // What each hand is worth where the hand ends, times the chance the opponent gets there.
+    std::vector<double> leaf_values(int node, int player, const std::vector<double>& theirs) const;
+    std::vector<double> weights(int player) const;  // the weight of each hand in a range
+    double total_weight() const;                    // the weight of every possible deal
+
     const std::vector<Node>& nodes() const { return nodes_; }
     const Spot& spot() const { return spot_; }
 
@@ -63,8 +69,6 @@ private:
     Values possible(int player, const Values& theirs) const;
     Values fold_values(const Node& node, int player, const Values& theirs) const;
     Values showdown_values(const Node& node, int player, const Values& theirs) const;
-    Values weights(int player) const;
-    double total_weight() const;
     bool find_reach(int from, int target, Values reach[2]) const;
 
     Spot spot_;

@@ -335,3 +335,8 @@ std::vector<double> Solver::equity(int id) const {
         chance[h] = weight[h] > 1e-12 ? 0.5 + chance[h] / weight[h] / spot_.pot : 0.5;
     return chance;
 }
+
+std::vector<double> Solver::leaf_values(int id, int player, const std::vector<double>& theirs) const {
+    const Node& node = nodes_[id];
+    return node.kind == Node::FOLD ? fold_values(node, player, theirs) : showdown_values(node, player, theirs);
+}

@@ -48,8 +48,6 @@ struct PlayedHand {
 // Deals hands in one spot. We play equilibrium and the opponent plays whatever strategy it is given.
 class Table {
 public:
-    using Strategy = std::map<int, std::vector<double>>;  // node to [action * hands + hand]
-
     explicit Table(const OpponentModel& model) : model_(model) {
         const auto& nodes = model.solver().nodes();
         for (size_t id = 0; id < nodes.size(); id++)
@@ -94,8 +92,8 @@ private:
 
 // A full strategy, one entry for every node where the opponent acts.
 template <class PlayAt>
-Table::Strategy full_strategy(const OpponentModel& model, PlayAt play_at) {
-    Table::Strategy all;
+Strategy full_strategy(const OpponentModel& model, PlayAt play_at) {
+    Strategy all;
     const auto& nodes = model.solver().nodes();
     for (size_t id = 0; id < nodes.size(); id++)
         if (nodes[id].kind == Node::DECISION && nodes[id].player == model.seat()) all[int(id)] = play_at(int(id));

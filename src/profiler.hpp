@@ -28,6 +28,8 @@ struct Grid {
 // One decision the opponent made: which node of the betting tree, and which action they took there.
 using Decision = std::pair<int, int>;
 using Line = std::vector<Decision>;
+// How a player acts everywhere they might have to: node to [action * hands + hand].
+using Strategy = std::map<int, std::vector<double>>;
 
 // How an opponent in one seat of a solved spot plays, for any setting of the dials.
 class OpponentModel {
@@ -76,11 +78,15 @@ public:
     void interval(Dials& low, Dials& high) const;
     // The hands the opponent could hold right now, given their actions so far this hand.
     std::vector<double> range(const OpponentModel& model, const Line& line, const Hand& ours) const;
-    // Our best guess of how they play at a node, averaged over everything we still believe.
-    std::vector<double> play(const OpponentModel& model, int node) const;
+    // Our best guess of how they play the whole spot, averaged over everything we still believe.
+    Strategy strategy(const OpponentModel& model) const;
+    // How much to rely on that guess, from 0 (no evidence yet) to 1 (certain): how far the evidence
+    // has narrowed the dials down compared with where we started.
+    double trust() const;
 
     const std::vector<double>& belief() const { return belief_; }  // one probability per grid cell
 
 private:
+    double spread() const;
     std::vector<double> belief_;
 };
