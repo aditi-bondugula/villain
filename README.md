@@ -1,5 +1,7 @@
 # villain
 
+![Tests](https://github.com/aditi-bondugula/villain/actions/workflows/test.yml/badge.svg)
+
 In poker, the villain is your opponent. This project learns how an opponent really plays and works out how to exploit it.
 
 Standard poker solvers assume the opponent plays perfectly. Real people don't. The plan is to treat an opponent's strategy as something uncertain, update it with every hand, and move away from the perfect strategy only as far as the evidence supports.
