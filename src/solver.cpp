@@ -168,9 +168,9 @@ Solver::Values Solver::evaluate(int id, int player, const Values& theirs, Mode m
     return value;
 }
 
-// Someone folded. Each of our hands wins or loses the same amount against every hand the opponent
-// could hold, so add up all their hands and take away the ones that share a card with ours.
-Solver::Values Solver::fold_values(const Node& node, int player, const Values& theirs) const {
+// For each of our hands, the total weight of the opponent hands that don't share a card with it:
+// add up all their hands and take away the ones that do.
+Solver::Values Solver::possible(int player, const Values& theirs) const {
     const auto &us = spot_.range[player], &them = spot_.range[1 - player];
     double all = 0, with_card[52] = {};
     for (size_t j = 0; j < them.size(); j++) {
@@ -178,14 +178,21 @@ Solver::Values Solver::fold_values(const Node& node, int player, const Values& t
         with_card[them[j].a] += theirs[j];
         with_card[them[j].b] += theirs[j];
     }
-    double amount = spot_.pot / 2 + node.put_in[node.player];  // what the folder gives up
-    if (node.player == player) amount = -amount;
-    Values value(us.size());
+    Values weight(us.size());
     for (size_t h = 0; h < us.size(); h++) {
         // The identical hand was taken away twice, once for each card, so add it back
         double twice = same_[player][h] >= 0 ? theirs[same_[player][h]] : 0;
-        value[h] = amount * (all - with_card[us[h].a] - with_card[us[h].b] + twice);
+        weight[h] = all - with_card[us[h].a] - with_card[us[h].b] + twice;
     }
+    return weight;
+}
+
+// Someone folded, so each of our hands wins or loses the same amount against every opponent hand.
+Solver::Values Solver::fold_values(const Node& node, int player, const Values& theirs) const {
+    double amount = spot_.pot / 2 + node.put_in[node.player];  // what the folder gives up
+    if (node.player == player) amount = -amount;
+    Values value = possible(player, theirs);
+    for (double& v : value) v *= amount;
     return value;
 }
 
@@ -302,4 +309,29 @@ std::vector<double> Solver::action_frequency(int id) const {
     }
     for (double& f : often) f = sum > 0 ? f / sum : 0;
     return often;
+}
+
+std::vector<double> Solver::action_values(int id) const {
+    const Node& node = nodes_[id];
+    Values reach[2] = {weights(0), weights(1)}, all;
+    find_reach(0, id, reach);
+    const Values& theirs = reach[1 - node.player];
+    Values weight = possible(node.player, theirs);
+    for (int next : node.next) {
+        Values v = evaluate(next, node.player, theirs, FOLLOW);
+        for (size_t h = 0; h < v.size(); h++) all.push_back(weight[h] > 1e-12 ? v[h] / weight[h] : 0);
+    }
+    return all;
+}
+
+std::vector<double> Solver::equity(int id) const {
+    int player = nodes_[id].player;
+    Values reach[2] = {weights(0), weights(1)};
+    find_reach(0, id, reach);
+    const Values& theirs = reach[1 - player];
+    Node showdown{Node::SHOWDOWN, player, {0, 0}, {}, {}, {}, {}};
+    Values weight = possible(player, theirs), chance = showdown_values(showdown, player, theirs);
+    for (size_t h = 0; h < chance.size(); h++)
+        chance[h] = weight[h] > 1e-12 ? 0.5 + chance[h] / weight[h] / spot_.pot : 0.5;
+    return chance;
 }

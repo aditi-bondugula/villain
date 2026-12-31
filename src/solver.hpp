@@ -43,6 +43,12 @@ public:
     // How often a player's whole range takes each action, given how it reaches the node.
     std::vector<double> action_frequency(int node) const;
 
+    // What each action is worth to each hand at a node, in chips measured from the middle, when
+    // everyone follows the strategy afterwards: [action * hands + hand].
+    std::vector<double> action_values(int node) const;
+    // Each hand's chance of winning at showdown against the hands the opponent gets to this node with.
+    std::vector<double> equity(int node) const;
+
     const std::vector<Node>& nodes() const { return nodes_; }
     const Spot& spot() const { return spot_; }
 
@@ -54,6 +60,7 @@ private:
     Values update(int node, int player, const Values& mine, const Values& theirs);
     enum Mode { BEST_RESPONSE, FOLLOW };
     Values evaluate(int node, int player, const Values& theirs, Mode mode) const;
+    Values possible(int player, const Values& theirs) const;
     Values fold_values(const Node& node, int player, const Values& theirs) const;
     Values showdown_values(const Node& node, int player, const Values& theirs) const;
     Values weights(int player) const;
