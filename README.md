@@ -6,7 +6,31 @@ In poker, the villain is your opponent. This project learns how an opponent real
 
 Standard poker solvers assume the opponent plays perfectly. Real people don't. The plan is to treat an opponent's strategy as something uncertain, update it with every hand, and move away from the perfect strategy only as far as the evidence supports.
 
-**Status: step 2 of 6.** The river solver and the opponent profiler work. Using what the profiler learns to win more comes next (see [Roadmap](#roadmap)).
+**Status: step 3 of 6.** It can solve a spot, learn how an opponent plays, and adjust to win more from them. Full matches come next (see [Roadmap](#roadmap)).
+
+**Main result:** after watching 1,000 hands, villain wins 6.0% of the pot per hand from players with a leak, on average. Equilibrium wins 0.9%. Going all in on the read wins 10.0%, but could lose 65% of the pot to a perfect opponent, against 8% for villain.
+
+## Safe exploitation
+
+A read on an opponent can be wrong, and a strategy built to punish one mistake is usually easy to punish back. So villain prepares for an opponent who follows its read with some probability, and otherwise plays perfectly against it. This is called a restricted Nash response. That probability is how much it trusts the read: how far the evidence has narrowed down the opponent's dials. With no evidence, it plays equilibrium.
+
+![Winnings by hands watched, and how much more trust wins and risks](experiments/exploit.png)
+
+After watching 1,000 hands, averaged over 4 matches per bot on 12 spots. Everything is in % of the pot per hand, compared with equilibrium against equilibrium:
+
+| Bot | Equilibrium wins | villain wins | All in wins | Best possible | villain could lose | All in could lose |
+|---|---|---|---|---|---|---|
+| overfolder | 1.1 | 2.4 | 13.1 | 16.5 | 2.6 | 91.7 |
+| calling-station | 1.4 | 16.7 | 16.8 | 17.8 | 14.3 | 30.6 |
+| never-bluffs | 0.2 | 2.7 | 6.6 | 8.5 | 5.3 | 73.3 |
+| overbluffer | 0.8 | 2.4 | 3.3 | 7.6 | 9.9 | 64.1 |
+| balanced | 0.0 | 0.0 | -1.1 | 0.0 | 0.4 | 60.6 |
+
+- **"Could lose"** is against an opponent who plays perfectly against that exact strategy. It is the worst case, not what happens against these bots
+- **Balanced players:** going all in loses money even when there is nothing to exploit, because small errors in the read get treated as real leaks. villain breaks even
+- **Most of the gain comes from the calling station.** Against the other three bots, villain is cautious and wins about 2.5%
+- **More trust would win more.** The right chart shows the trade: a fixed trust of 0.9 would win 8.5% on average and risk about 20%
+- These numbers are worked out exactly from the strategies, so they contain no card luck. They measure a strategy after watching, not a match being played
 
 ## The opponent profiler
 
@@ -83,7 +107,10 @@ make test
 
 make profile
 ./profile watch overfolder 500    # or calling-station, never-bluffs, overbluffer, balanced
-./profile study                   # the full study above, about 2 minutes
+./profile study                   # the full profiler study, about 2 minutes
+
+make exploit
+./exploit                         # the profit and risk study, about 3 minutes
 ```
 
 Add `--line "bet 100"` to see how the other player should respond, or `--help` for every option. To rerun the comparison, install Rust, then run `cargo run --release` inside `compare`.
@@ -101,15 +128,16 @@ Add `--line "bet 100"` to see how the other player should respond, or `--help` f
 | `src/solver.cpp` | Betting tree, CFR+ and exploitability |
 | `src/main.cpp` | Command line |
 | `src/profiler.cpp` | Opponent model and Bayesian updates |
+| `src/exploit.cpp` | Safe exploitation, and exact profit and worst case for any strategy |
 | `src/bots.hpp` | Bots with planted leaks, and a dealer |
-| `experiments/profile.cpp` | The profiler study |
+| `experiments/` | Both studies, their results and charts |
 
 ## Roadmap
 
 - [x] River solver, checked against an open-source solver
 - [x] Opponent profiler: Bayesian updates to a player's range and habits after every hand
-- [ ] Safe exploitation: deviate from equilibrium only as far as the evidence supports
-- [ ] Tests against bots with known leaks: profit by number of hands played
+- [x] Safe exploitation: deviate from equilibrium only as far as the evidence supports
+- [ ] Full matches: adjust while playing, including against opponents who change their style
 - [ ] Starting beliefs learned from public hand histories
 - [ ] Neural network trained on solved rivers, to solve turn spots quickly
 
