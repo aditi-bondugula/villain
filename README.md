@@ -6,9 +6,33 @@ In poker, the villain is your opponent. This project learns how an opponent real
 
 Standard poker solvers assume the opponent plays perfectly. Real people don't. The plan is to treat an opponent's strategy as something uncertain, update it with every hand, and move away from the perfect strategy only as far as the evidence supports.
 
-**Status: step 3 of 6.** It can solve a spot, learn how an opponent plays, and adjust to win more from them. Full matches come next (see [Roadmap](#roadmap)).
+**Status: step 4 of 7.** It can solve a spot, learn how an opponent plays, adjust to win more from them, and keep up when they change. A version you can play in the browser comes next (see [Roadmap](#roadmap)).
 
 **Main result:** after watching 1,000 hands, villain wins 6.0% of the pot per hand from players with a leak, on average. Equilibrium wins 0.9%. Going all in on the read wins 10.0%, but could lose 65% of the pot to a perfect opponent, against 8% for villain.
+
+## Full matches
+
+villain plays 1,000 hands, learning and adjusting as it goes. Real opponents change, so it never assumes they won't: before each hand it allows a small chance that the opponent has just become a different player. It also learns whether that fits the person it is facing, so old evidence fades mostly when it stops making sense.
+
+![villain recovers when an opponent switches style or fakes a leak, and a version that never forgets doesn't](experiments/match.png)
+
+Average of 5 matches per opponent on 6 spots, in % of the pot per hand. "Never forgets" is villain with style changes turned off:
+
+| Opponent | Equilibrium: hands 1-500 | 501-1000 | Never forgets: 1-500 | 501-1000 | villain: 1-500 | 501-1000 |
+|---|---|---|---|---|---|---|
+| overfolder | 1.1 | 1.1 | 1.3 | 2.7 | 1.2 | 2.2 |
+| calling-station | 1.4 | 1.4 | 11.2 | 17.4 | 9.3 | 14.4 |
+| never-bluffs | 0.2 | 0.2 | 0.8 | 2.1 | 0.6 | 1.6 |
+| overbluffer | 0.6 | 0.6 | 1.1 | 1.7 | 1.0 | 1.2 |
+| balanced | 0.0 | 0.0 | 0.0 | 0.0 | -0.1 | 0.0 |
+| calling-station, then overfolder | 1.4 | 1.1 | 11.2 | -2.8 | 9.3 | 0.8 |
+| never-bluffs, then overbluffer | 0.2 | 0.6 | 0.8 | 0.1 | 0.6 | 0.8 |
+| trap: fakes a calling-station | 1.4 | 0.0 | 11.2 | -11.1 | 9.3 | -1.3 |
+
+- **The trap** is the hardest test. It fakes a leak for 500 hands, then plays the most damaging strategy possible against villain, updated every time villain adjusts. villain still comes out ahead over the match (+4.0 per hand), and the version that never forgets roughly breaks even
+- **Flexibility has a price.** Against opponents who never change, villain wins less than the version that never forgets, because it sometimes mistakes a few odd hands for a change of style and starts over. That hurts most against the calling station, which fits the profiler's dials least well
+- villain adjusts every 50 hands, so a switch can cost it up to 50 hands before it reacts
+- I chose how often it expects changes by testing on these bots, with different random matches from the ones in the table
 
 ## Safe exploitation
 
@@ -30,7 +54,7 @@ After watching 1,000 hands, averaged over 4 matches per bot on 12 spots. Everyth
 - **Balanced players:** going all in loses money even when there is nothing to exploit, because small errors in the read get treated as real leaks. villain breaks even
 - **Most of the gain comes from the calling station.** Against the other three bots, villain is cautious and wins about 2.5%
 - **More trust would win more.** The right chart shows the trade: a fixed trust of 0.9 would win 8.5% on average and risk about 20%
-- These numbers are worked out exactly from the strategies, so they contain no card luck. They measure a strategy after watching, not a match being played
+- These numbers are worked out exactly from the strategies, so they contain no card luck. They measure a strategy after watching. Full matches are above
 
 ## The opponent profiler
 
@@ -111,6 +135,10 @@ make profile
 
 make exploit
 ./exploit                         # the profit and risk study, about 3 minutes
+
+make match
+./match watch calling-station overfolder   # watch one match where the opponent switches halfway
+./match study                     # the full match study, about 5 minutes
 ```
 
 Add `--line "bet 100"` to see how the other player should respond, or `--help` for every option. To rerun the comparison, install Rust, then run `cargo run --release` inside `compare`.
@@ -129,15 +157,17 @@ Add `--line "bet 100"` to see how the other player should respond, or `--help` f
 | `src/main.cpp` | Command line |
 | `src/profiler.cpp` | Opponent model and Bayesian updates |
 | `src/exploit.cpp` | Safe exploitation, and exact profit and worst case for any strategy |
+| `src/villain.hpp` | villain as a player: watches, updates, adjusts |
 | `src/bots.hpp` | Bots with planted leaks, and a dealer |
-| `experiments/` | Both studies, their results and charts |
+| `experiments/` | The three studies, their results and charts |
 
 ## Roadmap
 
 - [x] River solver, checked against an open-source solver
 - [x] Opponent profiler: Bayesian updates to a player's range and habits after every hand
 - [x] Safe exploitation: deviate from equilibrium only as far as the evidence supports
-- [ ] Full matches: adjust while playing, including against opponents who change their style
+- [x] Full matches: adjust while playing, including against opponents who change their style
+- [ ] Play against it in the browser
 - [ ] Starting beliefs learned from public hand histories
 - [ ] Neural network trained on solved rivers, to solve turn spots quickly
 
@@ -145,5 +175,5 @@ Add `--line "bet 100"` to see how the other player should respond, or `--help` f
 
 - Two players, river only, no rake
 - You supply both ranges. Neither the solver nor the profiler works out how players got to the river
-- The profiler has only been tested on simulated players, and assumes their habits don't change
+- It has only been tested on simulated players
 - It is for research and simulated games, not for live help at a poker site
