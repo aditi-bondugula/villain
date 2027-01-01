@@ -77,13 +77,17 @@ std::string leak_name(Leak leak) {
     }
 }
 
-Profiler::Profiler() : belief_(Grid::CELLS) {
+Profiler::Profiler(std::vector<double> change_rates) : rates_(std::move(change_rates)), belief_(Grid::CELLS) {
     double sum = 0;
     for (int c = 0; c < Grid::CELLS; c++) {
         Dials d = Grid::cell(c);
         sum += belief_[c] = std::exp(-(d.fold * d.fold + d.bluff * d.bluff) / (2 * SPREAD * SPREAD));
     }
     for (double& b : belief_) b /= sum;
+    start_ = belief_;
+    for (double& b : belief_) b /= double(rates_.size());
+    by_rate_.assign(rates_.size(), belief_);  // every rate is equally likely to begin with
+    belief_ = start_;
 }
 
 // Bayes' rule: multiply each belief by how likely it made what we just saw. This also deals with
@@ -94,18 +98,27 @@ void Profiler::watch(const OpponentModel& model, const Line& line, const Hand& o
     std::vector<float> weight(hands.size(), 0);
     for (size_t h = 0; h < hands.size(); h++)
         if ((shown < 0 || int(h) == shown) && !overlap(hands[h], ours)) weight[h] = float(hands[h].weight);
-    double sum = 0;
-    std::vector<double> next(belief_);
+    std::vector<float> likely(Grid::CELLS, 0);
     for (int c = 0; c < Grid::CELLS; c++) {
         const float* p = &chance[c * hands.size()];
-        float likely = 0;
-        if (shown >= 0) likely = weight[shown] * p[shown];
-        else for (size_t h = 0; h < hands.size(); h++) likely += weight[h] * p[h];
-        sum += next[c] *= likely;
+        if (shown >= 0) likely[c] = weight[shown] * p[shown];
+        else for (size_t h = 0; h < hands.size(); h++) likely[c] += weight[h] * p[h];
+    }
+    double sum = 0;
+    auto next = by_rate_;
+    for (size_t r = 0; r < rates_.size(); r++) {
+        double share = 0;
+        for (double b : next[r]) share += b;
+        for (int c = 0; c < Grid::CELLS; c++) {
+            next[r][c] += rates_[r] * (share * start_[c] - next[r][c]);  // they may have just changed
+            sum += next[r][c] *= likely[c];
+        }
     }
     if (!(sum > 0)) return;  // impossible under every setting, so there is nothing to learn
-    for (double& b : next) b /= sum;
-    belief_ = next;
+    std::fill(belief_.begin(), belief_.end(), 0);
+    for (auto& one : next)
+        for (int c = 0; c < Grid::CELLS; c++) belief_[c] += one[c] /= sum;
+    by_rate_ = next;
 }
 
 double Profiler::chance(Leak leak) const {

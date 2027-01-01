@@ -3,6 +3,7 @@
 // The bots follow simple rules of their own, not the dials the profiler thinks in. Otherwise the
 // profiler would be tested only on opponents that match its assumptions.
 #pragma once
+#include <algorithm>
 #include <random>
 
 #include "profiler.hpp"
@@ -43,9 +44,10 @@ struct PlayedHand {
     Hand ours;
     int theirs;  // position in the opponent's range
     bool shown;  // whether it got to showdown
+    double won;  // chips we won, counting half the starting pot as ours
 };
 
-// Deals hands in one spot. We play equilibrium and the opponent plays whatever strategy it is given.
+// Deals hands in one spot. We play equilibrium unless given another strategy.
 class Table {
 public:
     explicit Table(const OpponentModel& model) : model_(model) {
@@ -59,7 +61,7 @@ public:
         }
     }
 
-    PlayedHand play(const Strategy& opponent, std::mt19937& random) {
+    PlayedHand play(const Strategy& opponent, std::mt19937& random, const Strategy* ours = nullptr) {
         const Spot& spot = model_.solver().spot();
         int seat = model_.seat(), held[2];
         const Hand *x, *y;
@@ -68,19 +70,32 @@ public:
             x = &spot.range[0][held[0]], y = &spot.range[1][held[1]];
         } while (x->a == y->a || x->a == y->b || x->b == y->a || x->b == y->b);
 
-        PlayedHand out{{}, spot.range[1 - seat][held[1 - seat]], held[seat], false};
+        PlayedHand out{{}, spot.range[1 - seat][held[1 - seat]], held[seat], false, 0};
         const auto& nodes = model_.solver().nodes();
         int id = 0;
         while (nodes[id].kind == Node::DECISION) {
             const Node& node = nodes[id];
-            const auto& strategy = node.player == seat ? opponent.at(id) : us_.at(id);
+            const auto& strategy = node.player == seat ? opponent.at(id) : (ours ? *ours : us_).at(id);
             size_t size = spot.range[node.player].size(), action = 0;
             double pick = std::uniform_real_distribution<double>()(random);
             while (action + 1 < node.actions.size() && (pick -= strategy[action * size + held[node.player]]) >= 0) action++;
             if (node.player == seat) out.line.push_back({id, int(action)});
             id = node.next[action];
         }
-        out.shown = nodes[id].kind == Node::SHOWDOWN;
+        const Node& end = nodes[id];
+        out.shown = end.kind == Node::SHOWDOWN;
+        if (out.shown) {
+            int made[2];
+            for (int p = 0; p < 2; p++) {
+                Card seven[7] = {spot.range[p][held[p]].a, spot.range[p][held[p]].b};
+                std::copy(spot.board.begin(), spot.board.end(), seven + 2);
+                made[p] = strength(seven, 7);
+            }
+            int better = made[1 - seat] - made[seat];
+            out.won = (better > 0 ? 1 : better < 0 ? -1 : 0) * (spot.pot / 2 + end.put_in[0]);
+        } else {
+            out.won = (end.player == seat ? 1 : -1) * (spot.pot / 2 + end.put_in[end.player]);
+        }
         return out;
     }
 

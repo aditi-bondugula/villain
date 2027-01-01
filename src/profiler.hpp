@@ -64,7 +64,10 @@ std::string leak_name(Leak leak);
 
 class Profiler {
 public:
-    Profiler();  // starts from the belief that most players are near equilibrium
+    // Starts from the belief that most players are near equilibrium. change_rates lists how often,
+    // per hand, the opponent might switch to a new style. With more than one, the profiler learns
+    // which rate fits this opponent. At zero, they never change and no evidence ever fades.
+    explicit Profiler(std::vector<double> change_rates = {0});
 
     // Learn from one finished hand. ours is the hand we held. shown is the position of the
     // opponent's hand in their range, or -1 if we never saw it.
@@ -88,5 +91,7 @@ public:
 
 private:
     double spread() const;
-    std::vector<double> belief_;
+    std::vector<double> rates_, start_;
+    std::vector<std::vector<double>> by_rate_;  // what we believe under each rate. All of them together sum to 1
+    std::vector<double> belief_;                // the same, added up over the rates
 };
