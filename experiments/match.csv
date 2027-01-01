@@ -1,0 +1,481 @@
+opponent,player,hand,wins
+"overfolder",equilibrium,0,1.11538
+"overfolder",equilibrium,50,1.11538
+"overfolder",equilibrium,100,1.11538
+"overfolder",equilibrium,150,1.11538
+"overfolder",equilibrium,200,1.11538
+"overfolder",equilibrium,250,1.11538
+"overfolder",equilibrium,300,1.11538
+"overfolder",equilibrium,350,1.11538
+"overfolder",equilibrium,400,1.11538
+"overfolder",equilibrium,450,1.11538
+"overfolder",equilibrium,500,1.11538
+"overfolder",equilibrium,550,1.11538
+"overfolder",equilibrium,600,1.11538
+"overfolder",equilibrium,650,1.11538
+"overfolder",equilibrium,700,1.11538
+"overfolder",equilibrium,750,1.11538
+"overfolder",equilibrium,800,1.11538
+"overfolder",equilibrium,850,1.11538
+"overfolder",equilibrium,900,1.11538
+"overfolder",equilibrium,950,1.11538
+"overfolder",never_forgets,0,1.0397
+"overfolder",never_forgets,50,1.05258
+"overfolder",never_forgets,100,1.07642
+"overfolder",never_forgets,150,1.09909
+"overfolder",never_forgets,200,1.13913
+"overfolder",never_forgets,250,1.23246
+"overfolder",never_forgets,300,1.24461
+"overfolder",never_forgets,350,1.39836
+"overfolder",never_forgets,400,1.72839
+"overfolder",never_forgets,450,1.87503
+"overfolder",never_forgets,500,1.90607
+"overfolder",never_forgets,550,1.96469
+"overfolder",never_forgets,600,2.13334
+"overfolder",never_forgets,650,2.10853
+"overfolder",never_forgets,700,2.31016
+"overfolder",never_forgets,750,2.67476
+"overfolder",never_forgets,800,2.94444
+"overfolder",never_forgets,850,3.25332
+"overfolder",never_forgets,900,3.55266
+"overfolder",never_forgets,950,4.12849
+"overfolder",villain,0,1.0397
+"overfolder",villain,50,1.05241
+"overfolder",villain,100,1.07258
+"overfolder",villain,150,1.09914
+"overfolder",villain,200,1.12393
+"overfolder",villain,250,1.16153
+"overfolder",villain,300,1.15655
+"overfolder",villain,350,1.21711
+"overfolder",villain,400,1.31941
+"overfolder",villain,450,1.52166
+"overfolder",villain,500,1.51952
+"overfolder",villain,550,1.72004
+"overfolder",villain,600,1.84595
+"overfolder",villain,650,1.55514
+"overfolder",villain,700,1.74841
+"overfolder",villain,750,2.26781
+"overfolder",villain,800,2.54303
+"overfolder",villain,850,2.55549
+"overfolder",villain,900,2.64308
+"overfolder",villain,950,3.24968
+"calling-station",equilibrium,0,1.43912
+"calling-station",equilibrium,50,1.43912
+"calling-station",equilibrium,100,1.43912
+"calling-station",equilibrium,150,1.43912
+"calling-station",equilibrium,200,1.43912
+"calling-station",equilibrium,250,1.43912
+"calling-station",equilibrium,300,1.43912
+"calling-station",equilibrium,350,1.43912
+"calling-station",equilibrium,400,1.43912
+"calling-station",equilibrium,450,1.43912
+"calling-station",equilibrium,500,1.43912
+"calling-station",equilibrium,550,1.43912
+"calling-station",equilibrium,600,1.43912
+"calling-station",equilibrium,650,1.43912
+"calling-station",equilibrium,700,1.43912
+"calling-station",equilibrium,750,1.43912
+"calling-station",equilibrium,800,1.43912
+"calling-station",equilibrium,850,1.43912
+"calling-station",equilibrium,900,1.43912
+"calling-station",equilibrium,950,1.43912
+"calling-station",never_forgets,0,1.41518
+"calling-station",never_forgets,50,1.49404
+"calling-station",never_forgets,100,4.90483
+"calling-station",never_forgets,150,10.6397
+"calling-station",never_forgets,200,13.6353
+"calling-station",never_forgets,250,13.5036
+"calling-station",never_forgets,300,16.0755
+"calling-station",never_forgets,350,16.1309
+"calling-station",never_forgets,400,16.8112
+"calling-station",never_forgets,450,16.9503
+"calling-station",never_forgets,500,17.1195
+"calling-station",never_forgets,550,17.1927
+"calling-station",never_forgets,600,17.2326
+"calling-station",never_forgets,650,17.3648
+"calling-station",never_forgets,700,17.4231
+"calling-station",never_forgets,750,17.4659
+"calling-station",never_forgets,800,17.4716
+"calling-station",never_forgets,850,17.4815
+"calling-station",never_forgets,900,17.4837
+"calling-station",never_forgets,950,17.4869
+"calling-station",villain,0,1.41518
+"calling-station",villain,50,1.46561
+"calling-station",villain,100,2.3192
+"calling-station",villain,150,11.258
+"calling-station",villain,200,9.8421
+"calling-station",villain,250,14.3657
+"calling-station",villain,300,14.8772
+"calling-station",villain,350,14.3735
+"calling-station",villain,400,9.72465
+"calling-station",villain,450,13.3511
+"calling-station",villain,500,15.274
+"calling-station",villain,550,12.9384
+"calling-station",villain,600,9.99581
+"calling-station",villain,650,16.2156
+"calling-station",villain,700,16.1625
+"calling-station",villain,750,16.5196
+"calling-station",villain,800,16.0741
+"calling-station",villain,850,16.3001
+"calling-station",villain,900,12.983
+"calling-station",villain,950,11.8912
+"never-bluffs",equilibrium,0,0.246707
+"never-bluffs",equilibrium,50,0.246707
+"never-bluffs",equilibrium,100,0.246707
+"never-bluffs",equilibrium,150,0.246707
+"never-bluffs",equilibrium,200,0.246707
+"never-bluffs",equilibrium,250,0.246707
+"never-bluffs",equilibrium,300,0.246707
+"never-bluffs",equilibrium,350,0.246707
+"never-bluffs",equilibrium,400,0.246707
+"never-bluffs",equilibrium,450,0.246707
+"never-bluffs",equilibrium,500,0.246707
+"never-bluffs",equilibrium,550,0.246707
+"never-bluffs",equilibrium,600,0.246707
+"never-bluffs",equilibrium,650,0.246707
+"never-bluffs",equilibrium,700,0.246707
+"never-bluffs",equilibrium,750,0.246707
+"never-bluffs",equilibrium,800,0.246707
+"never-bluffs",equilibrium,850,0.246707
+"never-bluffs",equilibrium,900,0.246707
+"never-bluffs",equilibrium,950,0.246707
+"never-bluffs",never_forgets,0,0.165909
+"never-bluffs",never_forgets,50,0.30487
+"never-bluffs",never_forgets,100,0.428533
+"never-bluffs",never_forgets,150,0.555671
+"never-bluffs",never_forgets,200,0.640813
+"never-bluffs",never_forgets,250,0.772951
+"never-bluffs",never_forgets,300,1.01927
+"never-bluffs",never_forgets,350,1.20245
+"never-bluffs",never_forgets,400,1.36672
+"never-bluffs",never_forgets,450,1.48219
+"never-bluffs",never_forgets,500,1.59043
+"never-bluffs",never_forgets,550,1.73872
+"never-bluffs",never_forgets,600,1.82254
+"never-bluffs",never_forgets,650,1.95023
+"never-bluffs",never_forgets,700,2.03306
+"never-bluffs",never_forgets,750,2.12328
+"never-bluffs",never_forgets,800,2.24055
+"never-bluffs",never_forgets,850,2.353
+"never-bluffs",never_forgets,900,2.42932
+"never-bluffs",never_forgets,950,2.51362
+"never-bluffs",villain,0,0.165909
+"never-bluffs",villain,50,0.298301
+"never-bluffs",villain,100,0.41453
+"never-bluffs",villain,150,0.532561
+"never-bluffs",villain,200,0.597578
+"never-bluffs",villain,250,0.715512
+"never-bluffs",villain,300,0.827153
+"never-bluffs",villain,350,0.852049
+"never-bluffs",villain,400,0.839995
+"never-bluffs",villain,450,1.13673
+"never-bluffs",villain,500,1.28832
+"never-bluffs",villain,550,1.35147
+"never-bluffs",villain,600,1.04484
+"never-bluffs",villain,650,1.50103
+"never-bluffs",villain,700,1.59552
+"never-bluffs",villain,750,1.90942
+"never-bluffs",villain,800,1.68038
+"never-bluffs",villain,850,1.99165
+"never-bluffs",villain,900,1.73178
+"never-bluffs",villain,950,1.9543
+"overbluffer",equilibrium,0,0.591285
+"overbluffer",equilibrium,50,0.591285
+"overbluffer",equilibrium,100,0.591285
+"overbluffer",equilibrium,150,0.591285
+"overbluffer",equilibrium,200,0.591285
+"overbluffer",equilibrium,250,0.591285
+"overbluffer",equilibrium,300,0.591285
+"overbluffer",equilibrium,350,0.591285
+"overbluffer",equilibrium,400,0.591285
+"overbluffer",equilibrium,450,0.591285
+"overbluffer",equilibrium,500,0.591285
+"overbluffer",equilibrium,550,0.591285
+"overbluffer",equilibrium,600,0.591285
+"overbluffer",equilibrium,650,0.591285
+"overbluffer",equilibrium,700,0.591285
+"overbluffer",equilibrium,750,0.591285
+"overbluffer",equilibrium,800,0.591285
+"overbluffer",equilibrium,850,0.591285
+"overbluffer",equilibrium,900,0.591285
+"overbluffer",equilibrium,950,0.591285
+"overbluffer",never_forgets,0,0.475366
+"overbluffer",never_forgets,50,0.742026
+"overbluffer",never_forgets,100,0.887769
+"overbluffer",never_forgets,150,1.02296
+"overbluffer",never_forgets,200,1.09399
+"overbluffer",never_forgets,250,1.24302
+"overbluffer",never_forgets,300,1.26665
+"overbluffer",never_forgets,350,1.38054
+"overbluffer",never_forgets,400,1.42632
+"overbluffer",never_forgets,450,1.46437
+"overbluffer",never_forgets,500,1.48429
+"overbluffer",never_forgets,550,1.57245
+"overbluffer",never_forgets,600,1.58824
+"overbluffer",never_forgets,650,1.64298
+"overbluffer",never_forgets,700,1.66162
+"overbluffer",never_forgets,750,1.708
+"overbluffer",never_forgets,800,1.78223
+"overbluffer",never_forgets,850,1.78506
+"overbluffer",never_forgets,900,1.84839
+"overbluffer",never_forgets,950,1.89969
+"overbluffer",villain,0,0.475366
+"overbluffer",villain,50,0.731337
+"overbluffer",villain,100,0.835485
+"overbluffer",villain,150,0.960595
+"overbluffer",villain,200,1.0212
+"overbluffer",villain,250,1.18128
+"overbluffer",villain,300,1.04937
+"overbluffer",villain,350,1.10248
+"overbluffer",villain,400,1.13659
+"overbluffer",villain,450,1.25718
+"overbluffer",villain,500,1.09892
+"overbluffer",villain,550,1.25453
+"overbluffer",villain,600,1.2202
+"overbluffer",villain,650,1.25142
+"overbluffer",villain,700,1.16357
+"overbluffer",villain,750,1.2129
+"overbluffer",villain,800,1.13807
+"overbluffer",villain,850,1.01119
+"overbluffer",villain,900,1.23051
+"overbluffer",villain,950,1.2749
+"balanced",equilibrium,0,0
+"balanced",equilibrium,50,0
+"balanced",equilibrium,100,0
+"balanced",equilibrium,150,0
+"balanced",equilibrium,200,0
+"balanced",equilibrium,250,0
+"balanced",equilibrium,300,0
+"balanced",equilibrium,350,0
+"balanced",equilibrium,400,0
+"balanced",equilibrium,450,0
+"balanced",equilibrium,500,0
+"balanced",equilibrium,550,0
+"balanced",equilibrium,600,0
+"balanced",equilibrium,650,0
+"balanced",equilibrium,700,0
+"balanced",equilibrium,750,0
+"balanced",equilibrium,800,0
+"balanced",equilibrium,850,0
+"balanced",equilibrium,900,0
+"balanced",equilibrium,950,0
+"balanced",never_forgets,0,-0.112429
+"balanced",never_forgets,50,-0.0777338
+"balanced",never_forgets,100,-0.0602677
+"balanced",never_forgets,150,-0.0479349
+"balanced",never_forgets,200,-0.0411445
+"balanced",never_forgets,250,-0.0356482
+"balanced",never_forgets,300,-0.0307277
+"balanced",never_forgets,350,-0.0275266
+"balanced",never_forgets,400,-0.0270624
+"balanced",never_forgets,450,-0.0260167
+"balanced",never_forgets,500,-0.0250062
+"balanced",never_forgets,550,-0.0236138
+"balanced",never_forgets,600,-0.0225242
+"balanced",never_forgets,650,-0.0215172
+"balanced",never_forgets,700,-0.0208582
+"balanced",never_forgets,750,-0.0197388
+"balanced",never_forgets,800,-0.0187643
+"balanced",never_forgets,850,-0.0186909
+"balanced",never_forgets,900,-0.0181772
+"balanced",never_forgets,950,-0.0184029
+"balanced",villain,0,-0.112429
+"balanced",villain,50,-0.078479
+"balanced",villain,100,-0.0615823
+"balanced",villain,150,-0.0490384
+"balanced",villain,200,-0.0430249
+"balanced",villain,250,-0.0385126
+"balanced",villain,300,-0.0364572
+"balanced",villain,350,-0.0308799
+"balanced",villain,400,-0.0301952
+"balanced",villain,450,-0.0300658
+"balanced",villain,500,-0.0269417
+"balanced",villain,550,-0.026013
+"balanced",villain,600,-0.0253856
+"balanced",villain,650,-0.024178
+"balanced",villain,700,-0.0229031
+"balanced",villain,750,-0.0213843
+"balanced",villain,800,-0.0211209
+"balanced",villain,850,-0.0211571
+"balanced",villain,900,-0.0194461
+"balanced",villain,950,-0.018629
+"calling-station, then overfolder",equilibrium,0,1.43912
+"calling-station, then overfolder",equilibrium,50,1.43912
+"calling-station, then overfolder",equilibrium,100,1.43912
+"calling-station, then overfolder",equilibrium,150,1.43912
+"calling-station, then overfolder",equilibrium,200,1.43912
+"calling-station, then overfolder",equilibrium,250,1.43912
+"calling-station, then overfolder",equilibrium,300,1.43912
+"calling-station, then overfolder",equilibrium,350,1.43912
+"calling-station, then overfolder",equilibrium,400,1.43912
+"calling-station, then overfolder",equilibrium,450,1.43912
+"calling-station, then overfolder",equilibrium,500,1.11538
+"calling-station, then overfolder",equilibrium,550,1.11538
+"calling-station, then overfolder",equilibrium,600,1.11538
+"calling-station, then overfolder",equilibrium,650,1.11538
+"calling-station, then overfolder",equilibrium,700,1.11538
+"calling-station, then overfolder",equilibrium,750,1.11538
+"calling-station, then overfolder",equilibrium,800,1.11538
+"calling-station, then overfolder",equilibrium,850,1.11538
+"calling-station, then overfolder",equilibrium,900,1.11538
+"calling-station, then overfolder",equilibrium,950,1.11538
+"calling-station, then overfolder",never_forgets,0,1.41518
+"calling-station, then overfolder",never_forgets,50,1.49404
+"calling-station, then overfolder",never_forgets,100,4.90483
+"calling-station, then overfolder",never_forgets,150,10.6397
+"calling-station, then overfolder",never_forgets,200,13.6353
+"calling-station, then overfolder",never_forgets,250,13.5036
+"calling-station, then overfolder",never_forgets,300,16.0755
+"calling-station, then overfolder",never_forgets,350,16.1309
+"calling-station, then overfolder",never_forgets,400,16.8112
+"calling-station, then overfolder",never_forgets,450,16.9503
+"calling-station, then overfolder",never_forgets,500,-3.14628
+"calling-station, then overfolder",never_forgets,550,-3.10175
+"calling-station, then overfolder",never_forgets,600,-3.05508
+"calling-station, then overfolder",never_forgets,650,-2.99126
+"calling-station, then overfolder",never_forgets,700,-2.9407
+"calling-station, then overfolder",never_forgets,750,-2.89246
+"calling-station, then overfolder",never_forgets,800,-2.79
+"calling-station, then overfolder",never_forgets,850,-2.73133
+"calling-station, then overfolder",never_forgets,900,-2.54476
+"calling-station, then overfolder",never_forgets,950,-2.24923
+"calling-station, then overfolder",villain,0,1.41518
+"calling-station, then overfolder",villain,50,1.46561
+"calling-station, then overfolder",villain,100,2.3192
+"calling-station, then overfolder",villain,150,11.258
+"calling-station, then overfolder",villain,200,9.8421
+"calling-station, then overfolder",villain,250,14.3657
+"calling-station, then overfolder",villain,300,14.8772
+"calling-station, then overfolder",villain,350,14.3735
+"calling-station, then overfolder",villain,400,9.72465
+"calling-station, then overfolder",villain,450,13.3511
+"calling-station, then overfolder",villain,500,-2.59345
+"calling-station, then overfolder",villain,550,1.05198
+"calling-station, then overfolder",villain,600,1.05737
+"calling-station, then overfolder",villain,650,1.08513
+"calling-station, then overfolder",villain,700,1.1046
+"calling-station, then overfolder",villain,750,1.14723
+"calling-station, then overfolder",villain,800,1.14237
+"calling-station, then overfolder",villain,850,1.23241
+"calling-station, then overfolder",villain,900,1.14588
+"calling-station, then overfolder",villain,950,1.24015
+"never-bluffs, then overbluffer",equilibrium,0,0.246707
+"never-bluffs, then overbluffer",equilibrium,50,0.246707
+"never-bluffs, then overbluffer",equilibrium,100,0.246707
+"never-bluffs, then overbluffer",equilibrium,150,0.246707
+"never-bluffs, then overbluffer",equilibrium,200,0.246707
+"never-bluffs, then overbluffer",equilibrium,250,0.246707
+"never-bluffs, then overbluffer",equilibrium,300,0.246707
+"never-bluffs, then overbluffer",equilibrium,350,0.246707
+"never-bluffs, then overbluffer",equilibrium,400,0.246707
+"never-bluffs, then overbluffer",equilibrium,450,0.246707
+"never-bluffs, then overbluffer",equilibrium,500,0.591285
+"never-bluffs, then overbluffer",equilibrium,550,0.591285
+"never-bluffs, then overbluffer",equilibrium,600,0.591285
+"never-bluffs, then overbluffer",equilibrium,650,0.591285
+"never-bluffs, then overbluffer",equilibrium,700,0.591285
+"never-bluffs, then overbluffer",equilibrium,750,0.591285
+"never-bluffs, then overbluffer",equilibrium,800,0.591285
+"never-bluffs, then overbluffer",equilibrium,850,0.591285
+"never-bluffs, then overbluffer",equilibrium,900,0.591285
+"never-bluffs, then overbluffer",equilibrium,950,0.591285
+"never-bluffs, then overbluffer",never_forgets,0,0.165909
+"never-bluffs, then overbluffer",never_forgets,50,0.30487
+"never-bluffs, then overbluffer",never_forgets,100,0.428533
+"never-bluffs, then overbluffer",never_forgets,150,0.555671
+"never-bluffs, then overbluffer",never_forgets,200,0.640813
+"never-bluffs, then overbluffer",never_forgets,250,0.772951
+"never-bluffs, then overbluffer",never_forgets,300,1.01927
+"never-bluffs, then overbluffer",never_forgets,350,1.20245
+"never-bluffs, then overbluffer",never_forgets,400,1.36672
+"never-bluffs, then overbluffer",never_forgets,450,1.48219
+"never-bluffs, then overbluffer",never_forgets,500,-0.0907685
+"never-bluffs, then overbluffer",never_forgets,550,-0.216853
+"never-bluffs, then overbluffer",never_forgets,600,-0.262732
+"never-bluffs, then overbluffer",never_forgets,650,-0.164025
+"never-bluffs, then overbluffer",never_forgets,700,-0.0589501
+"never-bluffs, then overbluffer",never_forgets,750,0.133605
+"never-bluffs, then overbluffer",never_forgets,800,0.291011
+"never-bluffs, then overbluffer",never_forgets,850,0.375896
+"never-bluffs, then overbluffer",never_forgets,900,0.462083
+"never-bluffs, then overbluffer",never_forgets,950,0.490574
+"never-bluffs, then overbluffer",villain,0,0.165909
+"never-bluffs, then overbluffer",villain,50,0.298301
+"never-bluffs, then overbluffer",villain,100,0.41453
+"never-bluffs, then overbluffer",villain,150,0.532561
+"never-bluffs, then overbluffer",villain,200,0.597578
+"never-bluffs, then overbluffer",villain,250,0.715512
+"never-bluffs, then overbluffer",villain,300,0.827153
+"never-bluffs, then overbluffer",villain,350,0.852049
+"never-bluffs, then overbluffer",villain,400,0.839995
+"never-bluffs, then overbluffer",villain,450,1.13673
+"never-bluffs, then overbluffer",villain,500,0.143259
+"never-bluffs, then overbluffer",villain,550,0.630146
+"never-bluffs, then overbluffer",villain,600,0.704444
+"never-bluffs, then overbluffer",villain,650,0.876032
+"never-bluffs, then overbluffer",villain,700,0.944185
+"never-bluffs, then overbluffer",villain,750,0.885979
+"never-bluffs, then overbluffer",villain,800,0.910775
+"never-bluffs, then overbluffer",villain,850,1.01432
+"never-bluffs, then overbluffer",villain,900,1.13873
+"never-bluffs, then overbluffer",villain,950,1.04917
+"trap: fakes a calling-station",equilibrium,0,1.43912
+"trap: fakes a calling-station",equilibrium,50,1.43912
+"trap: fakes a calling-station",equilibrium,100,1.43912
+"trap: fakes a calling-station",equilibrium,150,1.43912
+"trap: fakes a calling-station",equilibrium,200,1.43912
+"trap: fakes a calling-station",equilibrium,250,1.43912
+"trap: fakes a calling-station",equilibrium,300,1.43912
+"trap: fakes a calling-station",equilibrium,350,1.43912
+"trap: fakes a calling-station",equilibrium,400,1.43912
+"trap: fakes a calling-station",equilibrium,450,1.43912
+"trap: fakes a calling-station",equilibrium,500,-0.0242879
+"trap: fakes a calling-station",equilibrium,550,-0.0242879
+"trap: fakes a calling-station",equilibrium,600,-0.0242879
+"trap: fakes a calling-station",equilibrium,650,-0.0242879
+"trap: fakes a calling-station",equilibrium,700,-0.0242879
+"trap: fakes a calling-station",equilibrium,750,-0.0242879
+"trap: fakes a calling-station",equilibrium,800,-0.0242879
+"trap: fakes a calling-station",equilibrium,850,-0.0242879
+"trap: fakes a calling-station",equilibrium,900,-0.0242879
+"trap: fakes a calling-station",equilibrium,950,-0.0242879
+"trap: fakes a calling-station",never_forgets,0,1.41518
+"trap: fakes a calling-station",never_forgets,50,1.49404
+"trap: fakes a calling-station",never_forgets,100,4.90483
+"trap: fakes a calling-station",never_forgets,150,10.6397
+"trap: fakes a calling-station",never_forgets,200,13.6353
+"trap: fakes a calling-station",never_forgets,250,13.5036
+"trap: fakes a calling-station",never_forgets,300,16.0755
+"trap: fakes a calling-station",never_forgets,350,16.1309
+"trap: fakes a calling-station",never_forgets,400,16.8112
+"trap: fakes a calling-station",never_forgets,450,16.9503
+"trap: fakes a calling-station",never_forgets,500,-14.2418
+"trap: fakes a calling-station",never_forgets,550,-13.4118
+"trap: fakes a calling-station",never_forgets,600,-12.6369
+"trap: fakes a calling-station",never_forgets,650,-12.1736
+"trap: fakes a calling-station",never_forgets,700,-11.3836
+"trap: fakes a calling-station",never_forgets,750,-10.8265
+"trap: fakes a calling-station",never_forgets,800,-10.1091
+"trap: fakes a calling-station",never_forgets,850,-9.05439
+"trap: fakes a calling-station",never_forgets,900,-8.78245
+"trap: fakes a calling-station",never_forgets,950,-8.55128
+"trap: fakes a calling-station",villain,0,1.41518
+"trap: fakes a calling-station",villain,50,1.46561
+"trap: fakes a calling-station",villain,100,2.3192
+"trap: fakes a calling-station",villain,150,11.258
+"trap: fakes a calling-station",villain,200,9.8421
+"trap: fakes a calling-station",villain,250,14.3657
+"trap: fakes a calling-station",villain,300,14.8772
+"trap: fakes a calling-station",villain,350,14.3735
+"trap: fakes a calling-station",villain,400,9.72465
+"trap: fakes a calling-station",villain,450,13.3511
+"trap: fakes a calling-station",villain,500,-11.5887
+"trap: fakes a calling-station",villain,550,-0.43817
+"trap: fakes a calling-station",villain,600,-0.19789
+"trap: fakes a calling-station",villain,650,-0.171885
+"trap: fakes a calling-station",villain,700,-0.160066
+"trap: fakes a calling-station",villain,750,-0.153054
+"trap: fakes a calling-station",villain,800,-0.150555
+"trap: fakes a calling-station",villain,850,-0.15221
+"trap: fakes a calling-station",villain,900,-0.145234
+"trap: fakes a calling-station",villain,950,-0.149289
